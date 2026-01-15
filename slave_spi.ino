@@ -4,7 +4,7 @@
   volatile char *dir_b=0x24;
   volatile char *out_b=0x25;
   volatile long j=0,i;
-  char x,data=0,data1=0x55;
+  char x,data=0,data1=0x55,CLK;
   void init(void);
   void input_D(void);
   void delay1(int n);
@@ -25,7 +25,8 @@ void input_D(void){
    delay1(15);
    for(j=0;j<8;j++){
        x=*in_d;
-       if(x&0x02){
+       CLK=x&0x01;
+       if((x&0x02)&&(CLK==0X01)){
        *out_b=(data|=(1<<j));
        *out_d=((data1>>j)&0x01)<<2;}
        
